@@ -1,0 +1,181 @@
+.checkoutPage {
+  max-width: 1000px;
+}
+
+.checkout-container {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr; 
+  gap: 3rem;
+  align-items: start;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  color: #2d1a1b;
+}
+
+.checkout-form {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: #6e4c3f;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #e0d0c5;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #faf7f5;
+  transition: all 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  background: #fff;
+  border-color: #8b1e3f;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(139, 30, 63, 0.1);
+}
+
+.place-order-btn {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.checkout-summary-section {
+  position: sticky;
+  top: 100px; 
+}
+
+.receipt-card {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 4px; 
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  border-bottom: 2px dashed #e0d0c5;
+  overflow: hidden;
+}
+
+.receipt-header {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #2d1a1b;
+  padding-bottom: 1rem;
+}
+
+.receipt-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  font-size: 0.95rem;
+}
+
+.receipt-divider {
+  height: 1px;
+  background: #e0d0c5;
+  margin: 1rem 0;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  color: #6e4c3f;
+}
+
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 2px solid #2d1a1b;
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: #8b1e3f;
+}
+
+@media (max-width: 768px) {
+  .checkout-container {
+    grid-template-columns: 1fr;
+  }
+  .checkout-summary-section {
+    position: static;
+    order: -1;
+  }
+}
+
+.receipt-item-container {
+  margin-bottom: 0.8rem;
+  border-bottom: 1px dashed rgba(0,0,0,0.05);
+  padding-bottom: 0.5rem;
+}
+
+.receipt-item-note {
+  font-size: 0.8rem;
+  color: #888;
+  font-style: italic;
+  margin-top: 2px;
+  padding-left: 1.2rem;
+}
+
+textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+
+.receipt-shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 211, 155, 0.4) 50%,
+    transparent 70%
+  );
+  
+  transform: translateX(-100%);
+  
+  animation: shineSweep 6s infinite linear;
+}
+
+@keyframes shineSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  20% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}

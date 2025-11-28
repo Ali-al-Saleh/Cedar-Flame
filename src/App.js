@@ -1,24 +1,98 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
+import NavBar from "./components/NavBar";
+import ModeSelect from "./components/ModeSelect";
+import Home from "./components/Home";
+import Menu from "./components/Menu";
+import About from "./components/About";
+import Contact from "./components/Contact";
+import Cart from "./components/Cart";
+import Checkout from "./components/Checkout";
+import Footer from "./components/Footer";
+import FireToast from "./components/FireToast"; 
+
+import "./components/styles/App.css";
 
 function App() {
+  const [mode, setMode] = useState(null); 
+  const [cart, setCart] = useState([]); 
+
+  const [showToast, setShowToast] = useState(false);
+  const [toastMsg, setToastMsg] = useState("");
+
+  const addToCart = (item) => {
+    setCart((prevCart) => {
+      const newItem = { 
+        ...item, 
+        cartId: Date.now() + Math.random(), 
+        note: "" 
+      };
+      return [...prevCart, newItem];
+    });
+
+    setToastMsg(`Added ${item.name} to order!`);
+    setShowToast(true);
+    setTimeout(() => setShowToast(false), 3000);
+  };
+
+  const removeFromCart = (index) => {
+    setCart((prev) => prev.filter((_, i) => i !== index));
+  };
+  
+  const clearCart = () => setCart([]);
+
+  const updateNote = (index, note) => {
+    setCart((prev) => {
+      const newCart = [...prev];
+      newCart[index].note = note;
+      return newCart;
+    });
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="App">
+        {mode && <NavBar cart={cart} mode={mode} />}
+
+        <Routes>
+          <Route path="/mode-select" element={<ModeSelect setMode={setMode} />} />
+          
+          <Route
+            path="/"
+            element={!mode ? <ModeSelect setMode={setMode} /> : <Home mode={mode} />}
+          />
+
+          <Route
+            path="/menu"
+            element={<Menu addToCart={addToCart} mode={mode} />}
+          />
+          
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          
+          <Route
+            path="/cart"
+            element={
+              <Cart
+                cart={cart}
+                removeFromCart={removeFromCart}
+                onClear={clearCart}
+                onUpdateNote={updateNote}
+                mode={mode}
+              />
+            }
+          />
+          
+          <Route path="/checkout" element={<Checkout cart={cart} mode={mode} />} />
+        </Routes>
+
+        {mode && <Footer />}
+
+        <FireToast message={toastMsg} show={showToast} />
+        
+      </div>
+    </Router>
   );
 }
 
