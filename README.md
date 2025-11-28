@@ -1,7 +1,7 @@
 # Cedar Flame - Restaurant Ordering System
 
 ## Project Description
-Cedar Flame is a React-based web application designed for a Lebanese grill-house. It allows users to choose between Dine-in and Delivery services, browse a dynamic menu with categories, customize orders (add notes), and manage a shopping cart.
+Cedar Flame is a React-based web application designed for a Lebanese grill-house. It allows users to choose between Dine-in and Delivery services, browse a dynamic menu with categories, customize orders, and manage a shopping cart.
 
 ## Setup Instructions
 1. Clone the repository: `git clone <your-repo-link>`
